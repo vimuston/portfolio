@@ -147,7 +147,7 @@
   <script>
     // Add a new project: drop its image in /images and add an entry here.
     // Optional: fit: "contain" (show whole image, e.g. a logo), hoverImage: "images/x.webp",
-    // hoverPosition: "center bottom" (which part of the hover image to keep when cropped),
+    // position / hoverPosition: "center bottom" (which part of the image to keep when cropped),
     // sound: "audio/x.mp3" (clip played on hover once the visitor turns sound on).
     const projects = [
       {
@@ -162,6 +162,7 @@
         title: "Neon Blob Slop",
         description: "Jiggly neon blobs that play synthwave. Slice, merge and push them around; every colour is an instrument.",
         image: "images/neon-blob-slop.webp",
+        position: "center 35%",
         hoverImage: "images/neon-blob-slop-alt.webp",
         sound: "audio/neon-blob-slop.mp3",
         url: "https://vimuston.github.io/neon-blob-slop/"
@@ -313,6 +314,7 @@
       img.alt = p.title + " screenshot";
       img.loading = "lazy";
       if (p.fit === "contain") img.classList.add("contain");
+      if (p.position) img.style.objectPosition = p.position;
       media.appendChild(img);
       if (p.hoverImage) {
         const hov = document.createElement("img");
